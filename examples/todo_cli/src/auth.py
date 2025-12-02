@@ -1,7 +1,7 @@
 """Authentication module for Supabase ToDo app"""
 from typing import Optional, Dict, Any
 from supabase import Client
-from src.supabase_client import supabase
+from shared.supabase_client import supabase
 
 
 class AuthManager:

@@ -1,8 +1,8 @@
 """ToDo management module"""
 from typing import Optional, List, Dict, Any
 from supabase import Client
-from src.supabase_client import supabase
-from src.auth import AuthManager
+from shared.supabase_client import supabase
+from .auth import AuthManager
 
 
 class TodoManager:

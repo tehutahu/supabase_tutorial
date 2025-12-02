@@ -6,8 +6,8 @@ from rich.prompt import Prompt, Confirm
 from rich.panel import Panel
 from rich import print as rprint
 
-from src.auth import AuthManager
-from src.todos import TodoManager
+from .auth import AuthManager
+from .todos import TodoManager
 
 
 console = Console()

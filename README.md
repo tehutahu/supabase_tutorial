@@ -1,20 +1,44 @@
-# Supabase ToDo Application
+# Supabase Tutorial - Python Examples
 
-PythonでSupabaseを使ったToDoアプリケーションです。CLIアプリケーションとして実装されており、Supabaseの主要機能（認証、データベース操作、Row Level Security）を学習できるサンプルアプリです。
+Supabaseを学習するためのPythonサンプルアプリケーション集です。複数のアプリケーション例を通じて、Supabaseの様々な機能を学習できます。
 
-## 機能
+## プロジェクト構成
 
-- **ユーザー認証**
-  - メール/パスワードでのサインアップ
-  - メール/パスワードでのログイン
-  - ログアウト
+```
+supabase_tutorial/
+├── examples/              # サンプルアプリケーション
+│   ├── todo_cli/         # ToDo CLIアプリケーション
+│   └── google_auth/      # Google認証Webアプリケーション
+├── shared/               # 共通コード
+│   └── supabase_client.py
+├── pyproject.toml        # プロジェクト設定と依存関係
+├── README.md            # このファイル
+└── .env                  # 環境変数（.gitignoreに追加してください）
+```
 
-- **ToDo管理**
-  - ToDoの作成
-  - ToDoの一覧表示
-  - ToDoの更新（タイトル、説明の編集）
-  - ToDoの完了状態の切り替え
-  - ToDoの削除
+## サンプルアプリケーション
+
+### 1. ToDo CLI Application
+
+メール/パスワード認証を使ったCLI ToDoアプリケーションです。Supabaseの基本的な認証とデータベース操作を学習できます。
+
+**主な機能:**
+- メール/パスワードでの認証
+- ToDoのCRUD操作
+- Row Level Security (RLS) の実装
+
+詳細は [examples/todo_cli/README.md](examples/todo_cli/README.md) を参照してください。
+
+### 2. Google認証デモ
+
+Google OAuth認証を使ったFlask Webアプリケーションです。SupabaseのOAuth認証機能を学習できます。
+
+**主な機能:**
+- Google OAuth認証
+- ユーザープロフィール表示
+- セッション管理
+
+詳細は [examples/google_auth/README.md](examples/google_auth/README.md) を参照してください。
 
 ## セットアップ
 
@@ -28,7 +52,7 @@ uv sync
 
 ### 2. 環境変数の設定
 
-`.env` ファイルを作成し、以下の環境変数を設定してください：
+ルートディレクトリに`.env` ファイルを作成し、以下の環境変数を設定してください：
 
 ```bash
 SUPABASE_URL=https://your-project.supabase.co
@@ -37,118 +61,87 @@ SUPABASE_KEY=your-anon-key-here
 
 SupabaseプロジェクトのURLとAPIキーは、Supabaseダッシュボードの [API Settings](https://supabase.com/dashboard/project/_/settings/api) から取得できます。
 
-### 3. データベーススキーマ
+各アプリケーションで追加の環境変数が必要な場合は、それぞれのREADMEを参照してください。
 
-データベーススキーマは既に作成済みです。`todos` テーブルとRow Level Security (RLS) ポリシーが設定されています。
+### 3. Supabaseプロジェクトの設定
 
-### 4. メール検証の設定（開発環境用）
+各アプリケーションで使用するSupabaseの機能を有効にする必要があります：
 
-開発環境でメール検証を無効にする場合：
-
-1. Supabaseダッシュボードにアクセス
-2. [Authentication > Providers](https://supabase.com/dashboard/project/_/auth/providers) に移動
-3. **Email** プロバイダーを開く
-4. **"Confirm email"** のチェックを外す（無効にする）
-
-これにより、メール確認なしでサインアップできるようになります。本番環境ではメール検証を有効にすることを推奨します。
+- **ToDo CLI**: メール/パスワード認証プロバイダーを有効にする
+- **Google認証デモ**: Google OAuthプロバイダーを有効にする（詳細は各READMEを参照）
 
 ## 使用方法
 
-### アプリケーションの実行
-
-```bash
-uv run python -m src.main
-```
-
-または、プロジェクトスクリプトとして：
+### ToDo CLIアプリケーションの実行
 
 ```bash
 uv run todo
 ```
 
-### 基本的な操作
+または
 
-1. **サインアップ/サインイン**: アプリを起動すると、まず認証が必要です。
-   - **メールアドレスについて**: 実在するメールアドレスである必要はありませんが、有効なドメイン形式である必要があります。例：`test@example.com`、`user@test.com` など。`test@email.com` のような無効なドメインは使用できません。
-   - **メール検証について**: メール検証が有効になっている場合、Supabaseがメールアドレスの検証を行います。開発環境では、Supabaseダッシュボードでメール検証を無効にすることを推奨します（上記の「メール検証の設定」を参照）。
-2. **ToDoの作成**: メインメニューから「Create Todo」を選択し、タイトルと説明を入力します。
-3. **ToDoの一覧表示**: 「List Todos」で全てのToDoを確認できます。
-4. **ToDoの更新**: 「Update Todo」で既存のToDoを編集できます。
-5. **完了状態の切り替え**: 「Toggle Todo Status」でToDoの完了/未完了を切り替えられます。
-6. **ToDoの削除**: 「Delete Todo」でToDoを削除できます。
-
-## プロジェクト構造
-
+```bash
+uv run python -m examples.todo_cli.src.main
 ```
-supabase_tutorial/
-├── pyproject.toml          # プロジェクト設定と依存関係
-├── .env                    # 環境変数（.gitignoreに追加してください）
-├── README.md               # このファイル
-└── src/
-    ├── __init__.py
-    ├── supabase_client.py  # Supabaseクライアントの初期化
-    ├── auth.py             # 認証機能
-    ├── todos.py            # ToDoのCRUD操作
-    └── main.py             # CLIインターフェース
+
+### Google認証デモの実行
+
+```bash
+uv run python -m examples.google_auth.app
 ```
+
+ブラウザで `http://localhost:5000` にアクセスしてください。
+
+## 共通コード
+
+`shared/` ディレクトリには、全アプリケーションで共通して使用するコードが含まれています：
+
+- `supabase_client.py`: Supabaseクライアントの初期化
+
+各アプリケーションは、この共通コードを使用してSupabaseクライアントにアクセスします。
 
 ## 学習ポイント
 
 このプロジェクトを通じて以下のSupabase機能を学習できます：
 
-1. **Supabase Pythonクライアントの使用方法**
-   - クライアントの初期化
-   - 環境変数の管理
-
-2. **認証フローの実装**
-   - ユーザーサインアップ
-   - ユーザーログイン
+1. **認証**
+   - メール/パスワード認証
+   - OAuth認証（Google）
    - セッション管理
 
-3. **Row Level Security (RLS) の理解と実装**
-   - RLSポリシーの設定
-   - ユーザーごとのデータ分離
+2. **データベース操作**
+   - CRUD操作
+   - Row Level Security (RLS)
+   - クエリの実行
 
-4. **データベース操作（CRUD）**
-   - データの作成（Create）
-   - データの読み取り（Read）
-   - データの更新（Update）
-   - データの削除（Delete）
-
-5. **CLIアプリケーションの構築**
-   - Richライブラリを使った美しいCLI
-   - インタラクティブなメニュー
+3. **Pythonクライアントの使用方法**
+   - クライアントの初期化
+   - 認証フローの実装
+   - データベース操作
 
 ## 技術スタック
 
 - **Python 3.10+**
 - **Supabase** - バックエンドサービス（認証、データベース）
 - **python-dotenv** - 環境変数管理
-- **rich** - 美しいCLI出力
+- **rich** - 美しいCLI出力（ToDo CLI用）
+- **flask** - Webアプリケーションフレームワーク（Google認証デモ用）
 
 ## セキュリティ
 
-- Row Level Security (RLS) が有効になっており、ユーザーは自分のToDoのみアクセスできます
-- 認証が必要な操作は全て認証チェックが行われます
 - APIキーは環境変数で管理し、リポジトリにコミットしないでください
+- `.env` ファイルは `.gitignore` に追加してください
+- 本番環境では、適切なセキュリティ設定を行ってください
 
 ## トラブルシューティング
 
-### 認証エラーが発生する場合
+各アプリケーションのトラブルシューティング情報は、それぞれのREADMEを参照してください。
 
-- `.env` ファイルが正しく設定されているか確認してください
-- Supabaseプロジェクトがアクティブか確認してください
-- **"Email address is invalid" エラーが出る場合**:
-  - Supabaseダッシュボードでメール検証が有効になっている可能性があります
-  - [Authentication > Providers](https://supabase.com/dashboard/project/_/auth/providers) で **Email** プロバイダーの **"Confirm email"** を無効にしてください
-  - または、実在するメールアドレスを使用してください
+### 共通の問題
 
-### データベースエラーが発生する場合
-
-- データベーススキーマが正しく作成されているか確認してください
-- RLSポリシーが正しく設定されているか確認してください
+- **環境変数が読み込まれない**: `.env` ファイルがルートディレクトリに存在し、正しく設定されているか確認してください
+- **Supabase接続エラー**: `SUPABASE_URL` と `SUPABASE_KEY` が正しく設定されているか確認してください
 
 ## ライセンス
 
 このプロジェクトは学習目的で作成されています。
-
